@@ -543,6 +543,18 @@ when = "Implementation that is critical or needs taste, where the result is judg
 why = "Operator direction of 2026-11-15: Fable may implement critical or taste-heavy work, and its high outdoes Opus max there."
 since = "2026-11-15"
 
+[[seat]]
+profile = "implement"
+variant = "fable-medium"
+backends = ["claude"]
+provider = "anthropic"
+model = "fable-5.2"
+effort = "medium"
+stability = "stable"
+when = "Critical or taste-heavy implementation that does not need high's depth."
+why = "Operator direction of 2026-11-15: Fable implements at medium and high only, and its medium outdoes Opus xhigh."
+since = "2026-11-15"
+
 [[profile]]
 id = "generate"
 purpose = "high-volume or heavily steered candidate generation whose output is raw material rather than a deliverable: drafts to mine, options to sweep, defect candidates to adjudicate"
