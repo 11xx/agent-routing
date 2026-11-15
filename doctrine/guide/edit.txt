@@ -7,6 +7,26 @@ EDIT POLICY OR CATALOG
   characters. Repeat --because NOTE_ID to cite motivating notes in the
   commit body; guards also retain them in because.
 
+  offer PROFILE --backend BACKEND [--backend BACKEND...] --model MODEL
+    [--effort EFFORT...] [--provider PROVIDER]
+    [--stability stable|probationary|experimental]
+    [--pool-rank EFFORT=N...] --when SENTENCE --why TEXT
+      Seat a model on a profile at a set of efforts, in one commit: the
+      decision "this model may do this work, at these efforts". Without
+      --effort the set is every effort of the model the catalog leaves
+      unrestricted, neither prohibited nor explicit-only. Afterwards the
+      model's seats on that profile and those backends are exactly the
+      set: a seat already at an offered effort stays as it is, each other
+      offered effort gains a seat, and the model's seats there at any
+      other effort are removed. An offer that would leave a backend with
+      no default is refused. A new seat's variant is derived, never
+      invented: the model's short name, then the effort, as in
+      `fable-high`. The short name is the agent alias its reach gives on
+      those backends, else the last part of the model id that is not a
+      version number. Each seat is written as set-seat or remove-seat
+      would write it, pool ranks included: a tier unranked on its pool
+      needs --pool-rank EFFORT=N. Use set-seat for a seat with a name of
+      its own, or one whose when and why differ from its siblings'.
   set-seat PROFILE --backend BACKEND [--backend BACKEND...] [--variant NAME]
     --model MODEL --effort EFFORT [--provider PROVIDER]
     [--stability stable|probationary|experimental] [--pool-rank N]

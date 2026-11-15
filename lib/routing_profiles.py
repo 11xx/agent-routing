@@ -1711,12 +1711,25 @@ def _seat_answers(author: dict, constraints: dict, clearance: int, reviewer: str
     }
 
 
+def _seats_of(profiles, model):
+    """Every seat a model holds, as the route that names it, its backends and its effort."""
+    return [
+        {"route": entry["id"] if route is entry else f"{entry['id']}:{route['id']}",
+         "backends": route.get("backends", []), "effort": route["effort"]}
+        for entry in profiles
+        for route in [entry, *entry.get("variant", [])]
+        if model in (route["model"], route.get("backend_model"))
+    ]
+
+
 def resolve(
     root: pathlib.Path,
     profile_id: str,
     backend: str,
     *,
     variant_id: str | None = None,
+    model: str | None = None,
+    effort: str | None = None,
     allow_experimental: bool = False,
     allow_cross_pool: bool = False,
     author: str | None = None,
@@ -1787,12 +1800,43 @@ def resolve(
         )
     selected = profile
     resolved_profile = profile_id
-    if variant_id:
+    if effort is not None and model is None:
+        raise RouteRefusal("invalid-selection", "--effort selects among a model's seats; name the model with --model",
+                           profile=profile_id, backend=backend)
+    if model is not None:
+        # The seat is named by what it runs, so a caller derives it from the
+        # model and effort it wants without learning a variant's name.
+        if variant_id:
+            raise RouteRefusal("invalid-selection", "--model selects the seat by its model and effort; drop --variant",
+                               profile=profile_id, variant=variant_id, backend=backend)
+        here = [entry for entry in [profile, *profile.get("variant", [])] if backend in entry.get("backends", [])]
+        held = [entry for entry in here if model in (entry["model"], entry.get("backend_model"))]
+        chosen = [entry for entry in held if effort is None or entry["effort"] == effort]
+        if len(chosen) != 1:
+            wanted = f"{model} at {effort}" if effort else model
+            if chosen:
+                message = (f"profile {profile_id!r} seats {model} on backend {backend!r} at "
+                           f"{', '.join(entry['effort'] for entry in chosen)}; name one with --effort")
+            else:
+                seated = _seats_of(profiles, model)
+                elsewhere = "; ".join(f"{seat['route']} on {', '.join(seat['backends'])} at {seat['effort']}"
+                                      for seat in seated)
+                message = (f"profile {profile_id!r} seats no {wanted} on backend {backend!r}; "
+                           + (f"{model} is seated on {elsewhere}" if seated else f"{model} holds no seat on any profile"))
+            raise RouteRefusal("model-unseated" if not chosen else "invalid-selection", message, profile=profile_id,
+                               backend=backend, model=model, effort=effort,
+                               seated=None if chosen else _seats_of(profiles, model))
+        selected = chosen[0]
+        if selected is not profile:
+            variant_id = selected["id"]
+            resolved_profile = f"{profile_id}:{variant_id}"
+    elif variant_id:
         selected = next((entry for entry in profile.get("variant", []) if entry["id"] == variant_id), None)
         if not selected:
+            known = ", ".join(entry["id"] for entry in profile.get("variant", [])) or "none"
             raise RouteRefusal(
                 "unknown-variant",
-                f"profile {profile_id!r} has no variant {variant_id!r}",
+                f"profile {profile_id!r} has no variant {variant_id!r}; its variants are {known}",
                 profile=profile_id,
                 variant=variant_id,
                 backend=backend,

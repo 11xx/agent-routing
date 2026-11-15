@@ -14,6 +14,17 @@ RESOLVE A ROUTE
   --allow-experimental — a whole profile as much as a variant — so a route that
   is not ready cannot be reached by accident.
 
+  agent-routing resolve <profile> --backend <backend> --model M [--effort E] --json
+
+  names the seat by what it runs instead of by its variant: the profile's
+  seat on that backend whose model is M, a catalog id or the backend's own
+  model string, at effort E. --effort may be left out when the model holds
+  one seat there. A profile that seats no such model refuses as
+  "model-unseated", and the refusal's `seated` lists every route that does
+  seat the model, with its backends and effort, so a model seated under
+  another profile is found in one question. An unknown --variant is refused
+  with the profile's variants.
+
   For review, add --author '<model>#<effort>' using the diff author's
   recorded coordinate, and --purpose for what the read is for. The answer is
   the policy's review seat for that purpose, the author's lab and the

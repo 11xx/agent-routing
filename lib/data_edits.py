@@ -240,9 +240,10 @@ def settle_pool_ranks(catalog, policy, verb, opts, seated_before, previous):
         elif rank is None:
             order = ", ".join(f"{row['model']} {row['effort']} {row['rank']}" for row in pool_order(policy, tier[2]))
             placement = pool_placement(policy, previous, *tier)
+            flag = opts.get("pool_rank_flag") or "--pool-rank {}"
             raise stores.StoreError(
-                f"{where}: {tier[0]} {tier[1]} has no pool rank on {tier[2]!r}; pass --pool-rank N to place it in "
-                f"that pool's order ({order or 'nothing ranked yet'}); --pool-rank {placement['suggested']} "
+                f"{where}: {tier[0]} {tier[1]} has no pool rank on {tier[2]!r}; pass {flag.format('N')} to place it "
+                f"in that pool's order ({order or 'nothing ranked yet'}); {flag.format(placement['suggested'])} "
                 f"{placement['basis']}")
         else:
             policy.setdefault("seat_rank", []).append(dict(model=tier[0], effort=tier[1], pool=tier[2], rank=rank))
@@ -252,8 +253,91 @@ def settle_pool_ranks(catalog, policy, verb, opts, seated_before, previous):
                                if (row["model"], row["effort"], row["pool"]) not in stranded]
 
 
+def offered_efforts(catalog, model):
+    """The efforts of a model the catalog leaves unrestricted: neither prohibited nor explicit-only."""
+    import routing_profiles as routes
+
+    order = routes.EFFORT_ORDER
+    free = [row["effort"] for row in catalog.get("tier", [])
+            if row["model"] == model and not row.get("prohibited") and row.get("stability") != "explicit-only"]
+    return sorted(free, key=lambda effort: order.index(effort) if effort in order else len(order))
+
+
+def offer_variant(catalog, model, effort, backends):
+    """The variant an offered seat takes: the model's short name, then its effort.
+
+    The short name is the agent alias the model's reach gives on every one
+    of the backends, else the last part of the model id that is not a
+    version number.
+    """
+    aliases = {row.get("agent_alias") for row in catalog.get("reach", [])
+               if row["model"] == model and row["backend"] in backends}
+    alias = aliases.pop() if len(aliases) == 1 else None
+    if not alias:
+        named = [part for part in model.split("-") if not part[:1].isdigit()]
+        alias = named[-1] if named else model
+    return f"{alias}-{effort}"
+
+
+def offer_rows(catalog, policy, opts, today):
+    """Make a model's seats on a profile and backends exactly the offered efforts.
+
+    A seat already holding an offered effort stays as it is. Each other
+    offered effort gains a seat under the derived variant, and the model's
+    seats there at any other effort are removed. Every seat goes through the
+    set-seat or remove-seat path, pool ranks included.
+    """
+    profile, model, backends = opts["profile"], opts["model"], opts["backend"]
+    where = f"{stores.POLICY} [[seat]] profile={profile}"
+    tiers = [row["effort"] for row in catalog.get("tier", []) if row["model"] == model]
+    efforts = list(dict.fromkeys(opts.get("effort") or offered_efforts(catalog, model)))
+    if not efforts:
+        raise stores.StoreError(f"{stores.CATALOG}: {model} has no effort the catalog leaves unrestricted; "
+                                "name each with --effort")
+    unknown = [effort for effort in efforts if effort not in tiers]
+    if unknown:
+        raise stores.StoreError(f"{stores.CATALOG}: {model} has no tier {', '.join(unknown)}; "
+                                f"its tiers are {', '.join(tiers) or 'none'}")
+    ranks = {}
+    for item in opts.get("pool_rank") or []:
+        effort, _, rank = item.partition("=")
+        if effort not in efforts or not rank.isdigit():
+            raise stores.StoreError(f"--pool-rank {item}: expected EFFORT=N for one of the offered efforts, "
+                                    f"{', '.join(efforts)}")
+        ranks[effort] = int(rank)
+    opts["effort"] = efforts
+    rows = policy.setdefault("seat", [])
+    held = [row for row in rows if row["profile"] == profile and row["model"] == model
+            and set(row["backends"]) & set(backends)]
+    for row in held:
+        if set(row["backends"]) != set(backends):
+            raise stores.StoreError(f"{stores.POLICY} {stores.label('seat', row)}: serves {', '.join(row['backends'])}, "
+                                    f"not exactly {', '.join(backends)}; name the same backends or edit it with set-seat")
+    for row in held:
+        if row["effort"] not in efforts:
+            seated = seated_tiers(catalog, policy)
+            rows.remove(row)
+            settle_pool_ranks(catalog, policy, "remove-seat", {}, seated, None)
+    for effort in efforts:
+        if any(row["effort"] == effort for row in held):
+            continue
+        variant = offer_variant(catalog, model, effort, backends)
+        taken = next((row for row in rows if row["profile"] == profile and row.get("variant") == variant), None)
+        if taken:
+            raise stores.StoreError(f"{where}: variant {variant!r} already names {taken['model']} {taken['effort']}; "
+                                    "remove or rename that seat first")
+        seat = dict(profile=profile, variant=variant, backend=backends, model=model, effort=effort,
+                    provider=opts.get("provider"), stability=opts.get("stability"), when=opts["when"],
+                    why=opts["why"], pool_rank=ranks.get(effort), pool_rank_flag=f"--pool-rank {effort}={{}}")
+        seated = seated_tiers(catalog, policy)
+        edit_rows(catalog, policy, "set-seat", seat, today)
+        settle_pool_ranks(catalog, policy, "set-seat", seat, seated, None)
+
+
 def change_rows(catalog, policy, verb, opts, today):
     """Mutate a private candidate, then keep pool ranks on exactly the tiers stable seats hold."""
+    if verb == "offer":
+        return offer_rows(catalog, policy, opts, today)
     seated = seated_tiers(catalog, policy)
     previous = None
     if verb == "set-seat":
@@ -708,6 +792,8 @@ def subject_for(verb, opts, result):
     if verb in {"set-review-seat", "remove-review-seat"}:
         return (f"data: {verb.split('-')[0]} {opts['purpose']} review seat for {opts['author_family']} "
                 f"on {opts['backend']}")
+    if verb == "offer":
+        return f"data: offer {opts['model']} on {opts['profile']} at {', '.join(opts['effort'])}"
     if verb == "undo":
         return f"data: undo routing edit {result['undone_commit'][:12]}"
     return f"data: {action.get(verb, verb.replace('-', ' '))} {target}{suffix}"

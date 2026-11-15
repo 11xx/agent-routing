@@ -8,7 +8,7 @@ import data_edits
 import field_notes
 import stores
 
-EDITS = ("set-seat", "remove-seat", "default-seat", "prohibit", "allow", "rank", "pool-rank", "set-fallback", "remove-fallback",
+EDITS = ("offer", "set-seat", "remove-seat", "default-seat", "prohibit", "allow", "rank", "pool-rank", "set-fallback", "remove-fallback",
          "set-review-seat", "remove-review-seat", "set-guard", "retire-guard", "add-model", "supersede-model", "note", "again", "retract", "supersede", "commit", "undo")
 
 
@@ -55,6 +55,18 @@ def parser(*, raising=False):
             p.add_argument("--variant")
         if verb in {"set-seat", "default-seat"}:
             p.add_argument("--backend", action="append", required=verb == "set-seat")
+        if verb == "offer":
+            p.add_argument("profile")
+            p.add_argument("--backend", action="append", required=True)
+            p.add_argument("--model", required=True)
+            p.add_argument("--effort", action="append",
+                           help="an offered effort, repeatable; without one, every effort of the model the catalog "
+                                "leaves unrestricted")
+            p.add_argument("--provider")
+            p.add_argument("--stability", choices=stores.SEAT_STABILITIES)
+            p.add_argument("--pool-rank", action="append", metavar="EFFORT=N",
+                           help="an offered tier's place in its pool's order; needed for a tier unranked there")
+            p.add_argument("--when", required=True)
         if verb == "set-seat":
             p.add_argument("--model", required=True)
             p.add_argument("--effort", required=True)

@@ -54,7 +54,7 @@ READ THE POLICY
   Topics: views stores
 
 CHANGE THE POLICY
-  agent-routing set-seat | prohibit | allow | rank | set-fallback | set-guard ...
+  agent-routing offer | set-seat | prohibit | allow | rank | set-fallback ...
   Edit through the verbs: each validates, writes and commits one change. They
   take --dry-run, and catalog and policy edits require --why.
   agent-routing note --model M --effort E --kind K --area A --claim S

@@ -51,6 +51,12 @@ agent-routing set-seat implement --backend codex --model MODEL --effort high \
   --why "High effort is enough for bounded implementation." \
   --dry-run                                  # preview; drop --dry-run to commit
 
+agent-routing offer implement --backend claude --model MODEL \
+  --effort medium --effort high \
+  --when "Critical or taste-heavy implementation." \
+  --why "The operator allows MODEL to implement at medium and high."
+                                             # one seat per effort, names derived
+
 agent-routing note --model MODEL --kind weakness --area review \
   --claim "Missed a race its own tests did not exercise." \
   --cause executor --evidence "review of the queue change"
