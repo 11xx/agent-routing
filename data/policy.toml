@@ -531,6 +531,18 @@ when = "Implementation that needs hard reasoning."
 why = "Xhigh is the deep Opus tier, selected on purpose rather than as the routine seat."
 since = "2026-10-24"
 
+[[seat]]
+profile = "implement"
+variant = "fable-high"
+backends = ["claude"]
+provider = "anthropic"
+model = "fable-5.2"
+effort = "high"
+stability = "stable"
+when = "Implementation that is critical or needs taste, where the result is judged by how it looks and reads as well as by its probes."
+why = "Operator direction of 2026-11-15: Fable may implement critical or taste-heavy work, and its high outdoes Opus max there."
+since = "2026-11-15"
+
 [[profile]]
 id = "generate"
 purpose = "high-volume or heavily steered candidate generation whose output is raw material rather than a deliverable: drafts to mine, options to sweep, defect candidates to adjudicate"
