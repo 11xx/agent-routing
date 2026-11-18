@@ -343,6 +343,14 @@ why = "A successor inherits its predecessor's weaknesses as precautions, and ind
 since = "2026-11-18"
 because = ["n0297", "n0298"]
 
+[[guard]]
+model = "gpt-6.2-sol"
+profile = "review"
+rule = "Read its review beside the GPT-6.1 Sol gate's on the same change until another reviewer has confirmed its findings and an approval."
+why = "A probationary reviewer leaves probation on a confirmed approval, and the coding-agent index has it leaving key facts out of its answers more often than its predecessor."
+since = "2026-11-18"
+because = ["n0297"]
+
 [[profile]]
 id = "extract"
 purpose = "one fixed-input, fixed-output classification, extraction, aggregation, or bounded summary"
