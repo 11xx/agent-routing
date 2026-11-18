@@ -728,6 +728,30 @@ when = "Execution on the Claude window where a wrong result is costly."
 why = "High is the head model's standing tier, bought where the stakes justify it."
 since = "2026-10-24"
 
+[[seat]]
+profile = "execute"
+variant = "astra-high"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-astra"
+effort = "high"
+stability = "probationary"
+when = "A multi-slice Codex arc a lead names GPT-6.2 Astra for, under a brief that states the end state and a lead who reads its report against the work."
+why = "It leads the launch index's cost-per-task frontier, while first-day testers report early stops and unreported blockers on long builds, so the seat is a trial."
+since = "2026-11-18"
+
+[[seat]]
+profile = "execute"
+variant = "astra-xhigh"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-astra"
+effort = "xhigh"
+stability = "probationary"
+when = "A multi-slice Codex arc a lead names GPT-6.2 Astra for, under a brief that states the end state and a lead who reads its report against the work."
+why = "It leads the launch index's cost-per-task frontier, while first-day testers report early stops and unreported blockers on long builds, so the seat is a trial."
+since = "2026-11-18"
+
 [[fallback]]
 profile = "execute"
 from_provider = "openai-codex"
