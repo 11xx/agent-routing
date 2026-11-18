@@ -1012,6 +1012,132 @@ cached_input = 0.26
 output = 4.4
 
 [[model]]
+id = "gpt-6.2-astra"
+family = "openai"
+
+[[tier]]
+model = "gpt-6.2-astra"
+effort = "low"
+rank = 2
+floor = 2
+
+[[tier]]
+model = "gpt-6.2-astra"
+effort = "medium"
+rank = 2
+floor = 2
+
+[[tier]]
+model = "gpt-6.2-astra"
+effort = "high"
+rank = 3
+floor = 3
+
+[[tier]]
+model = "gpt-6.2-astra"
+effort = "xhigh"
+rank = 3
+floor = 3
+
+[[tier]]
+model = "gpt-6.2-astra"
+effort = "max"
+rank = 3
+floor = 3
+stability = "explicit-only"
+
+[[price]]
+model = "gpt-6.2-astra"
+read = "2026-11-18"
+input = 8.0
+cached_input = 0.4
+cache_write = 10.0
+output = 40.0
+
+[[surcharge]]
+model = "gpt-6.2-astra"
+threshold_input_tokens = 272000
+threshold_inclusive = false
+input_multiplier = 2.0
+cache_multiplier = 2.0
+output_multiplier = 1.5
+
+[[credit]]
+model = "gpt-6.2-astra"
+input = 200.0
+cached_input = 10.0
+output = 1000.0
+
+[[reach]]
+model = "gpt-6.2-astra"
+backend = "codex"
+provider = "openai-codex"
+backend_model = "gpt-6.2-astra"
+
+[[model]]
+id = "gpt-6.2-sol"
+family = "openai"
+
+[[tier]]
+model = "gpt-6.2-sol"
+effort = "low"
+rank = 1
+floor = 1
+
+[[tier]]
+model = "gpt-6.2-sol"
+effort = "medium"
+rank = 1
+floor = 1
+
+[[tier]]
+model = "gpt-6.2-sol"
+effort = "high"
+rank = 2
+floor = 2
+
+[[tier]]
+model = "gpt-6.2-sol"
+effort = "xhigh"
+rank = 2
+floor = 2
+
+[[tier]]
+model = "gpt-6.2-sol"
+effort = "max"
+rank = 2
+floor = 2
+stability = "explicit-only"
+
+[[price]]
+model = "gpt-6.2-sol"
+read = "2026-11-18"
+input = 2.0
+cached_input = 0.1
+cache_write = 2.5
+output = 10.0
+
+[[surcharge]]
+model = "gpt-6.2-sol"
+threshold_input_tokens = 272000
+threshold_inclusive = false
+input_multiplier = 2.0
+cache_multiplier = 2.0
+output_multiplier = 1.5
+
+[[credit]]
+model = "gpt-6.2-sol"
+input = 50.0
+cached_input = 2.5
+output = 250.0
+
+[[reach]]
+model = "gpt-6.2-sol"
+backend = "codex"
+provider = "openai-codex"
+backend_model = "gpt-6.2-sol"
+
+[[model]]
 id = "gpt-6-astra"
 family = "openai"
 

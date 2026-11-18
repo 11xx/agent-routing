@@ -23,7 +23,7 @@ why = "A dollar-metered small plan whose value is cheap-tier capacity off both s
 [[pool]]
 provider = "openai-codex"
 plan = "the Codex subscription"
-serves = ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna", "gpt-daybreak-blue"]
+serves = ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna", "gpt-daybreak-blue"]
 pays_for = "itself: Sol runs here and nowhere else"
 usage_key = "codex"
 windows = ["seven_day"]
