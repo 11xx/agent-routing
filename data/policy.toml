@@ -752,6 +752,18 @@ when = "A multi-slice Codex arc a lead names GPT-6.2 Astra for, under a brief th
 why = "It leads the launch index's cost-per-task frontier, while first-day testers report early stops and unreported blockers on long builds, so the seat is a trial."
 since = "2026-11-18"
 
+[[seat]]
+profile = "execute"
+variant = "sol-xhigh"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+stability = "probationary"
+when = "A multi-slice Codex arc a lead names GPT-6.2 Sol for, as a trial beside the GPT-6.1 Sol seat."
+why = "The launch index reads its xhigh three points over GPT-6.1 Sol xhigh in about half the time, and it has no field record of its own."
+since = "2026-11-18"
+
 [[fallback]]
 profile = "execute"
 from_provider = "openai-codex"
