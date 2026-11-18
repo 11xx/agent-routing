@@ -328,6 +328,14 @@ why = "The vendor's card has it leaving a known blocker unreported in 22.28% of 
 since = "2026-11-18"
 because = ["n0281", "n0285", "n0287"]
 
+[[guard]]
+model = "gpt-6.2-astra"
+effort = "max"
+rule = "Run max only as a bounded comparison against xhigh, never as an escalation."
+why = "On the launch index it buys 0.5 points over xhigh for 59% more per task and 76% more time."
+since = "2026-11-18"
+because = ["n0289"]
+
 [[profile]]
 id = "extract"
 purpose = "one fixed-input, fixed-output classification, extraction, aggregation, or bounded summary"
