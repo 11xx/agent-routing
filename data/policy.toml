@@ -877,6 +877,30 @@ when = "Security-sensitive read-only review the standing Sol seat refuses on a c
 why = "Daybreak Blue is GPT-5.6 Sol with safeguards tuned for authorized defensive work, and an xhigh run completed a review GPT-6.1 Sol had refused."
 since = "2026-11-05"
 
+[[seat]]
+profile = "review"
+variant = "astra-medium"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-astra"
+effort = "medium"
+stability = "probationary"
+when = "A Codex-side review a lead names GPT-6.2 Astra for, as a trial beside the GPT-6 Astra variants."
+why = "A first-day tester's eight-PR evaluation gave it 36 findings with none wrong, and no review here has measured it."
+since = "2026-11-18"
+
+[[seat]]
+profile = "review"
+variant = "astra-xhigh"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-astra"
+effort = "xhigh"
+stability = "probationary"
+when = "A Codex-side review a lead names GPT-6.2 Astra for, as a trial beside the GPT-6 Astra variants."
+why = "A first-day tester's eight-PR evaluation gave it 36 findings with none wrong, and no review here has measured it."
+since = "2026-11-18"
+
 [[profile]]
 id = "design"
 purpose = "read-only judgment on UX, copy, API ergonomics, or architectural simplicity"
