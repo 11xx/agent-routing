@@ -687,6 +687,18 @@ when = "High-stakes Codex planning a lead names GPT-6.2 Astra for, as a trial be
 why = "It scores 61.6 on the launch index at 2.52 dollars per task, and a tester credits it with the best infrastructure proposal of the models he asked, with no record here yet."
 since = "2026-11-18"
 
+[[seat]]
+profile = "plan"
+variant = "sol-xhigh"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+stability = "probationary"
+when = "Read-only Codex planning a lead names GPT-6.2 Sol for, as a trial beside the GPT-6.1 Sol seat."
+why = "The launch index reads its xhigh three points over GPT-6.1 Sol xhigh in about half the time, and it has no field record of its own."
+since = "2026-11-18"
+
 [[profile]]
 id = "execute"
 purpose = "broad or multi-slice implementation where technical judgment and long-horizon persistence remain material"
