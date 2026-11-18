@@ -555,6 +555,30 @@ when = "Critical or taste-heavy implementation that does not need high's depth."
 why = "Operator direction of 2026-11-15: Fable implements at medium and high only, and its medium outdoes Opus xhigh."
 since = "2026-11-15"
 
+[[seat]]
+profile = "implement"
+variant = "sol-medium"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "medium"
+stability = "probationary"
+when = "Bounded Codex implementation a lead names GPT-6.2 Sol for, as a trial beside the GPT-6.1 Sol seat."
+why = "The launch index reads its medium level with GPT-6.1 Sol xhigh at about half the cost per task and a third of the time, and it has no field record of its own."
+since = "2026-11-18"
+
+[[seat]]
+profile = "implement"
+variant = "sol-high"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "high"
+stability = "probationary"
+when = "Bounded Codex implementation a lead names GPT-6.2 Sol for, as a trial beside the GPT-6.1 Sol seat."
+why = "The launch index reads its medium level with GPT-6.1 Sol xhigh at about half the cost per task and a third of the time, and it has no field record of its own."
+since = "2026-11-18"
+
 [[profile]]
 id = "generate"
 purpose = "high-volume or heavily steered candidate generation whose output is raw material rather than a deliverable: drafts to mine, options to sweep, defect candidates to adjudicate"
