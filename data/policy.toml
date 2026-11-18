@@ -675,6 +675,18 @@ when = "Planning on the Claude window that needs deep reasoning."
 why = "Xhigh is the head model's routing ceiling and its deep-reasoning tier."
 since = "2026-10-24"
 
+[[seat]]
+profile = "plan"
+variant = "astra-6.2-xhigh"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-astra"
+effort = "xhigh"
+stability = "probationary"
+when = "High-stakes Codex planning a lead names GPT-6.2 Astra for, as a trial beside the GPT-6 Astra variant."
+why = "It scores 61.6 on the launch index at 2.52 dollars per task, and a tester credits it with the best infrastructure proposal of the models he asked, with no record here yet."
+since = "2026-11-18"
+
 [[profile]]
 id = "execute"
 purpose = "broad or multi-slice implementation where technical judgment and long-horizon persistence remain material"
