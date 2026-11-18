@@ -321,6 +321,13 @@ why = "It shares Flash's reasoning tail, and one run was killed at a twenty-minu
 since = "2026-09-22"
 because = ["n0240"]
 
+[[guard]]
+model = "gpt-6.2-astra"
+rule = "Every brief states the exact end state, tells it to continue until that state holds, and requires its report to list every blocker, skipped step and assumption."
+why = "The vendor's card has it leaving a known blocker unreported in 22.28% of trials, twice its predecessor's rate, and first-day testers report it stopping early and wandering on loosely specified work."
+since = "2026-11-18"
+because = ["n0281", "n0285", "n0287"]
+
 [[profile]]
 id = "extract"
 purpose = "one fixed-input, fixed-output classification, extraction, aggregation, or bounded summary"
