@@ -901,6 +901,18 @@ when = "A Codex-side review a lead names GPT-6.2 Astra for, as a trial beside th
 why = "A first-day tester's eight-PR evaluation gave it 36 findings with none wrong, and no review here has measured it."
 since = "2026-11-18"
 
+[[seat]]
+profile = "review"
+variant = "sol-xhigh"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+stability = "probationary"
+when = "A Codex-side review a lead names GPT-6.2 Sol for, read beside the GPT-6.1 Sol gate on the same change."
+why = "An independent coding-agent index reads it three points under GPT-6.1 Sol for leaving key facts out of answers, so its reviews are compared before any takes the gate."
+since = "2026-11-18"
+
 [[profile]]
 id = "design"
 purpose = "read-only judgment on UX, copy, API ergonomics, or architectural simplicity"
