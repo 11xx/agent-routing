@@ -336,6 +336,13 @@ why = "On the launch index it buys 0.5 points over xhigh for 59% more per task a
 since = "2026-11-18"
 because = ["n0289"]
 
+[[guard]]
+model = "gpt-6.2-sol"
+rule = "Brief it under GPT-6.1 Sol's guards, and require its report to list every blocker, skipped step and fact a reader needs to act on the result."
+why = "A successor inherits its predecessor's weaknesses as precautions, and independent and vendor measurements have it omitting key facts and failing instructions more often than GPT-6.1 Sol."
+since = "2026-11-18"
+because = ["n0297", "n0298"]
+
 [[profile]]
 id = "extract"
 purpose = "one fixed-input, fixed-output classification, extraction, aggregation, or bounded summary"
