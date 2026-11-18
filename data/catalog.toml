@@ -1140,6 +1140,8 @@ backend_model = "gpt-6.2-sol"
 [[model]]
 id = "gpt-6-astra"
 family = "openai"
+status = "superseded"
+successor = "gpt-6.2-astra"
 
 [[tier]]
 model = "gpt-6-astra"
