@@ -439,6 +439,18 @@ when = "Reconnaissance on the Claude window whose reading needs judgment, named 
 why = "Opus reads at the head model's standing tier when a scout's judgment would not do."
 since = "2026-10-24"
 
+[[seat]]
+profile = "explore"
+variant = "sol-low"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "low"
+stability = "stable"
+when = "Use for routine read-only scouting from Codex."
+why = "Routine scouts use the lowest effort tier because the lead verifies their findings against source."
+since = "2026-11-20"
+
 [[profile]]
 id = "implement"
 purpose = "bounded production work whose targets and acceptance probes are already named"
@@ -1118,6 +1130,12 @@ model = "gpt-6.2-sol"
 effort = "xhigh"
 pool = "openai-codex"
 rank = 3
+
+[[seat_rank]]
+model = "gpt-6.2-sol"
+effort = "low"
+pool = "openai-codex"
+rank = 1
 
 [[review_seat]]
 purpose = "clearance"
