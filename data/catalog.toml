@@ -38,6 +38,12 @@ status = "verified"
 providers = ["opencode-go"]
 efforts = []
 
+[[backend]]
+id = "antigravity"
+status = "verified"
+providers = ["google-antigravity"]
+efforts = ["low", "medium", "high", "xhigh"]
+
 [[model]]
 id = "opus-5.5"
 family = "claude"
@@ -966,6 +972,41 @@ model = "glm-5.3-flash"
 backend = "opencode"
 provider = "opencode-go"
 backend_model = "opencode-go/glm-5.3-flash"
+
+[[model]]
+id = "gemini-4-neon"
+family = "google"
+aliases = ["gemini-4-neon-low", "gemini-4-neon-medium", "gemini-4-neon-high", "gemini-4-neon-xhigh"]
+
+[[tier]]
+model = "gemini-4-neon"
+effort = "low"
+rank = 1
+floor = 1
+
+[[tier]]
+model = "gemini-4-neon"
+effort = "medium"
+rank = 1
+floor = 1
+
+[[tier]]
+model = "gemini-4-neon"
+effort = "high"
+rank = 2
+floor = 2
+
+[[tier]]
+model = "gemini-4-neon"
+effort = "xhigh"
+rank = 2
+floor = 2
+
+[[reach]]
+model = "gemini-4-neon"
+backend = "antigravity"
+provider = "google-antigravity"
+backend_model = "gemini-4-neon"
 
 [[model]]
 id = "gemini-3.8-flash"

@@ -39,6 +39,13 @@ windows = ["five_hour", "seven_day"]
 scarcer_than = ["openai-codex"]
 why = "Claude models belong to the subscription that already covers them, never to metered credits."
 
+[[pool]]
+provider = "google-antigravity"
+plan = "the Google Gemini / Antigravity plan"
+serves = ["gemini-4-neon"]
+pays_for = "itself: Gemini 4 Neon runs on the Antigravity plan"
+why = "Gemini 4 Neon belongs to the Antigravity plan, separate from the Codex and Claude subscriptions."
+
 [[family_exception]]
 reviewer = "fable-5.2"
 authors = ["opus-5.5", "sonnet-5.5", "haiku-5.5"]
@@ -343,6 +350,20 @@ why = "On the launch index it buys 0.5 points over xhigh for 59% more per task a
 since = "2026-11-18"
 because = ["n0289"]
 
+[[guard]]
+model = "gemini-4-neon"
+effort = "low"
+rule = "Run low only on bounded slices where a lead names the exact targets, scope ceiling and acceptance probes and inspects the result."
+why = "Low is untested in field arcs, so lead bounding supplies the scope and verification discipline."
+since = "2026-11-25"
+
+[[guard]]
+model = "gemini-4-neon"
+effort = "medium"
+rule = "Run medium only on bounded slices where a lead names the exact targets, scope ceiling and acceptance probes and inspects the result."
+why = "Medium is untested in field arcs, so lead bounding supplies the scope and verification discipline."
+since = "2026-11-25"
+
 [[profile]]
 id = "extract"
 purpose = "one fixed-input, fixed-output classification, extraction, aggregation, or bounded summary"
@@ -450,6 +471,31 @@ stability = "stable"
 when = "Use for routine read-only scouting from Codex."
 why = "Routine scouts use the lowest effort tier because the lead verifies their findings against source."
 since = "2026-11-20"
+
+[[seat]]
+profile = "explore"
+variant = "neon"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "high"
+stability = "stable"
+default = true
+when = "Read-only reconnaissance and source mapping on Antigravity."
+why = "High is the default Gemini 4 Neon effort tier on Antigravity."
+since = "2026-11-25"
+
+[[seat]]
+profile = "explore"
+variant = "neon-low"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "low"
+stability = "stable"
+when = "Lead-bounded read-only scouting on Antigravity whose reported facts the lead verifies against source."
+why = "Low is seated for bounded reconnaissance under lead verification."
+since = "2026-11-25"
 
 [[profile]]
 id = "implement"
@@ -601,6 +647,55 @@ when = "A bounded Codex slice medium may miss, named by variant."
 why = "High buys 2.2 index points over medium for 39% more per task, the step up before the xhigh execute seat."
 since = "2026-11-18"
 
+[[seat]]
+profile = "implement"
+variant = "neon-high"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "high"
+stability = "stable"
+default = true
+when = "Bounded production work on Antigravity whose targets and acceptance probes the brief names."
+why = "Operator direction of 2026-11-25 defaults Gemini 4 Neon routes to high."
+since = "2026-11-25"
+
+[[seat]]
+profile = "implement"
+variant = "neon-xhigh"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "xhigh"
+stability = "stable"
+when = "Implementation on Antigravity that needs deep reasoning."
+why = "Xhigh is the stable deep-reasoning tier for Gemini 4 Neon."
+since = "2026-11-25"
+
+[[seat]]
+profile = "implement"
+variant = "neon-medium"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "medium"
+stability = "stable"
+when = "Bounded implementation on Antigravity under a lead's brief, scope ceiling and acceptance probes."
+why = "Operator direction of 2026-11-25 seats medium for lead-bounded slices."
+since = "2026-11-25"
+
+[[seat]]
+profile = "implement"
+variant = "neon-low"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "low"
+stability = "stable"
+when = "Tightly bounded implementation on Antigravity under a lead's brief, scope ceiling and acceptance probes."
+why = "Operator direction of 2026-11-25 seats low for lead-bounded slices."
+since = "2026-11-25"
+
 [[profile]]
 id = "generate"
 purpose = "high-volume or heavily steered candidate generation whose output is raw material rather than a deliverable: drafts to mine, options to sweep, defect candidates to adjudicate"
@@ -697,6 +792,31 @@ when = "Planning on the Claude window that needs deep reasoning."
 why = "Xhigh is the head model's routing ceiling and its deep-reasoning tier."
 since = "2026-10-24"
 
+[[seat]]
+profile = "plan"
+variant = "neon"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "high"
+stability = "stable"
+default = true
+when = "Read-only technical planning on Antigravity."
+why = "High is the default Gemini 4 Neon effort tier on Antigravity."
+since = "2026-11-25"
+
+[[seat]]
+profile = "plan"
+variant = "neon-xhigh"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "xhigh"
+stability = "stable"
+when = "High-stakes or deep technical planning on Antigravity."
+why = "Xhigh is the stable deep-reasoning tier for Gemini 4 Neon."
+since = "2026-11-25"
+
 [[profile]]
 id = "execute"
 purpose = "broad or multi-slice implementation where technical judgment and long-horizon persistence remain material"
@@ -773,6 +893,31 @@ stability = "stable"
 when = "A multi-slice Codex arc a lead names GPT-6.2 Astra for, under a brief that states the end state and a lead who reads its report against the work."
 why = "Operator direction of 2026-11-18 seats it for long arcs on its lead of the launch index's cost-per-task frontier; testers report early stops on loose goals, so its guards bind every brief."
 since = "2026-11-18"
+
+[[seat]]
+profile = "execute"
+variant = "neon"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "high"
+stability = "stable"
+default = true
+when = "Broad or multi-slice implementation on Antigravity where technical judgment and persistence remain material."
+why = "High is the default Gemini 4 Neon effort tier on Antigravity."
+since = "2026-11-25"
+
+[[seat]]
+profile = "execute"
+variant = "neon-xhigh"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "xhigh"
+stability = "stable"
+when = "Broad or multi-slice implementation on Antigravity that needs deep reasoning."
+why = "Xhigh is the stable deep-reasoning tier for Gemini 4 Neon."
+since = "2026-11-25"
 
 [[fallback]]
 profile = "execute"
@@ -862,6 +1007,31 @@ stability = "stable"
 when = "Security-sensitive read-only review the standing Sol seat refuses on a cybersecurity flag, named by variant only."
 why = "Daybreak Blue is GPT-5.6 Sol with safeguards tuned for authorized defensive work, and an xhigh run completed a review GPT-6.1 Sol had refused."
 since = "2026-11-05"
+
+[[seat]]
+profile = "review"
+variant = "neon"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "high"
+stability = "stable"
+default = true
+when = "Read-only correctness and regression review on Antigravity, and independent cross-lab reading outside Google."
+why = "High is the default Gemini 4 Neon review tier, outside both the Codex and Claude pools."
+since = "2026-11-25"
+
+[[seat]]
+profile = "review"
+variant = "neon-xhigh"
+backends = ["antigravity"]
+provider = "google-antigravity"
+model = "gemini-4-neon"
+effort = "xhigh"
+stability = "stable"
+when = "High-stakes or deep read-only review on Antigravity."
+why = "Xhigh is the stable deep-reasoning review tier for Gemini 4 Neon."
+since = "2026-11-25"
 
 [[profile]]
 id = "design"
@@ -1137,6 +1307,30 @@ effort = "low"
 pool = "openai-codex"
 rank = 1
 
+[[seat_rank]]
+model = "gemini-4-neon"
+effort = "low"
+pool = "google-antigravity"
+rank = 1
+
+[[seat_rank]]
+model = "gemini-4-neon"
+effort = "medium"
+pool = "google-antigravity"
+rank = 2
+
+[[seat_rank]]
+model = "gemini-4-neon"
+effort = "high"
+pool = "google-antigravity"
+rank = 3
+
+[[seat_rank]]
+model = "gemini-4-neon"
+effort = "xhigh"
+pool = "google-antigravity"
+rank = 4
+
 [[review_seat]]
 purpose = "clearance"
 author_family = "any"
@@ -1156,6 +1350,16 @@ effort = "high"
 when = "The independent read of a change from a Claude session."
 why = "First-party Claude review is the reader outside the Codex pool for GPT-authored work."
 since = "2026-11-15"
+
+[[review_seat]]
+purpose = "clearance"
+author_family = "any"
+backend = "antigravity"
+model = "gemini-4-neon"
+effort = "high"
+when = "The independent read of a change from an Antigravity session."
+why = "Gemini 4 Neon high reads outside both the OpenAI and Anthropic labs at the default Antigravity tier."
+since = "2026-11-25"
 
 [[review_seat]]
 purpose = "findings"
@@ -1188,6 +1392,16 @@ why = "Pi's review default finds within its rank, and every identifier it emits 
 since = "2026-11-14"
 
 [[review_seat]]
+purpose = "findings"
+author_family = "any"
+backend = "antigravity"
+model = "gemini-4-neon"
+effort = "high"
+when = "Candidate defects for adjudication from an Antigravity session."
+why = "Gemini 4 Neon high also reads Google-authored work for findings that do not clear."
+since = "2026-11-25"
+
+[[review_seat]]
 purpose = "exhaustive"
 author_family = "any"
 backend = "codex"
@@ -1216,6 +1430,16 @@ effort = "max"
 when = "A whole-surface read chosen for capability from a pi session."
 why = "Chosen for capability, not independence: DeepSeek Flash max is the highest-ranked review route on pi, and its only one."
 since = "2026-11-14"
+
+[[review_seat]]
+purpose = "exhaustive"
+author_family = "any"
+backend = "antigravity"
+model = "gemini-4-neon"
+effort = "xhigh"
+when = "A whole-surface read chosen for capability from an Antigravity session."
+why = "Chosen for capability, not independence: Gemini 4 Neon xhigh is the deepest stable review route on Antigravity."
+since = "2026-11-25"
 
 [[repository]]
 id = "skills"
