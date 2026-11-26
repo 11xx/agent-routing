@@ -20,6 +20,28 @@ def command(name, *argv, root=ROOT):
     return run_command(root / "bin" / name, list(argv))
 
 
+class AssessmentTest(unittest.TestCase):
+    def test_effort_suffixed_alias_resolves_and_binds(self):
+        """Claim: the recorded suffix alias resolves and appears in clearance JSON.
+        Rejects unknown aliases and assessments that omit the observed identity."""
+        root = scratch(self, code=True)
+        observed = "northwind-atlas-2-high"
+        edit(root, stores.CATALOG, 'aliases = ["northwind-atlas-2"]',
+             f'aliases = ["northwind-atlas-2", "{observed}"]')
+        argv = ["--author", "ts-3-core#max", "--purpose", "clearance", "--json"]
+
+        code, out, err = command("assess-review", "--reviewer", "nw-atlas-2#high", *argv, root=root)
+        self.assertEqual(code, 0, err)
+        assessment = json.loads(out)
+        self.assertTrue(assessment["clears"])
+        self.assertEqual(assessment["reviewer"]["model"], "nw-atlas-2")
+        self.assertIn(observed, assessment["reviewer"]["identities"])
+
+        code, out, err = command("assess-review", "--reviewer", f"{observed}#high", *argv, root=root)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(out), assessment)
+
+
 class RefusalTest(unittest.TestCase):
     def test_a_refusal_keeps_stdout_empty_and_puts_its_payload_on_stderr(self):
         """Claim: resolve, validate and assess exit 1 on a refusal with

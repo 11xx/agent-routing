@@ -47,7 +47,7 @@ efforts = ["low", "medium", "high", "xhigh"]
 [[model]]
 id = "opus-5.5"
 family = "claude"
-aliases = ["opus-5-5", "claude-opus-5-5"]
+aliases = ["opus-5-5", "claude-opus-5-5", "claude-opus-5-5-low", "claude-opus-5-5-medium", "claude-opus-5-5-high"]
 
 [[tier]]
 model = "opus-5.5"
