@@ -1072,7 +1072,7 @@ floor = 2
 model = "gpt-6.2-astra"
 effort = "high"
 rank = 3
-floor = 3
+floor = 2
 
 [[tier]]
 model = "gpt-6.2-astra"
