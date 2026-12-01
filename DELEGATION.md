@@ -102,16 +102,16 @@ the seats' `when` and `why` in `agent-routing profiles`.
 `agent-routing delegation` prints each backend's providers, efforts and
 reachable models, and the pools that bound them. The launch contracts:
 
-| | codex | pi | claude | opencode (v1) |
-| :--- | :--- | :--- | :--- | :--- |
-| entrypoint | `codex exec "<prompt>"` | `pi -p "<prompt>"`; `@file` inlines a spec | `claude -p "<prompt>"` | `opencode run "<prompt>"` |
-| model | `-m <backend model>` | `--provider <provider> --model <backend model>` | `--model <backend model>` | `-m opencode-go/<model>` |
-| effort | `-c model_reasoning_effort="<effort>"` | `--thinking <level>` or a `:level` suffix | `--effort <effort>` | `--variant low\|high\|max` |
-| workdir | `-C <dir>` | none; `cd` first | none; `cd` first | `--dir <dir>` |
-| capture | `-o <file>`; stdout is the noisy transcript | stdout is the final message | `--output-format stream-json --verbose`; keep the final result | stdout under a `> build · <model>` header; `--format json` streams per-step token counts |
-| isolation | OS sandbox; `-s read-only` or `-s workspace-write` narrows a run | none | none; delegated runs use `bypassPermissions` | none; `--auto` approves everything not denied |
-| clean room | — | `--no-session --no-extensions --no-skills --no-context-files` | — | `--pure` drops plugins only; AGENTS.md and skills still load |
-| resume | `codex exec resume --last` | `--session <id>`, `-c` or `--fork` | `--resume <id>`, plus `--fork-session` | `-c`, `-s <id>` or `--fork` |
+| | codex | pi | claude | opencode (v1) | antigravity |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| entrypoint | `codex exec "<prompt>"` | `pi -p "<prompt>"`; `@file` inlines a spec | `claude -p "<prompt>"` | `opencode run "<prompt>"` | `agy -p "<prompt>"` or `--input-format stream-json` |
+| model | `-m <backend model>` | `--provider <provider> --model <backend model>` | `--model <backend model>` | `-m opencode-go/<model>` | `--model <backend model>` |
+| effort | `-c model_reasoning_effort="<effort>"` | `--thinking <level>` or a `:level` suffix | `--effort <effort>` | `--variant low\|high\|max` | `--effort <effort>` |
+| workdir | `-C <dir>` | none; `cd` first | none; `cd` first | `--dir <dir>` | none; `cd` first |
+| capture | `-o <file>`; stdout is the noisy transcript | stdout is the final message | `--output-format stream-json --verbose`; keep the final result | stdout under a `> build · <model>` header; `--format json` streams per-step token counts | `--output-format stream-json`; keep the `result` event |
+| isolation | OS sandbox; `-s read-only` or `-s workspace-write` narrows a run | none | none; delegated runs use `bypassPermissions` | none; `--auto` approves everything not denied | none; headless runs use `--dangerously-skip-permissions` |
+| clean room | — | `--no-session --no-extensions --no-skills --no-context-files` | — | `--pure` drops plugins only; AGENTS.md and skills still load | `--disable-slash-commands` |
+| resume | `codex exec resume --last` | `--session <id>`, `-c` or `--fork` | `--resume <id>`, plus `--fork-session` | `-c`, `-s <id>` or `--fork` | `--conversation <id>` (no fork) |
 
 - **codex.** Under `workspace-write` every writable root's `.git`, and a linked
   worktree's git dir, stay read-only, also for a root added with `--add-dir`.
@@ -138,6 +138,13 @@ reachable models, and the pools that bound them. The launch contracts:
   wrote 16.3k cache tokens), so fence context on a dollar-metered window. Confirm
   `opencode auth list` shows OpenCode Go before routing; an absent credential is
   a stop, not a fallback.
+- **antigravity.** Invoke the unmodified `agy` CLI with native Antigravity
+  authentication. Read-only is an appended instruction rather than an OS
+  sandbox; headless runs pass `--disable-slash-commands` and
+  `--dangerously-skip-permissions`. Streaming JSON input omits `-p` and sends
+  user turns on stdin. Resume uses `--conversation <id>`; forking is
+  unsupported. Stop automated dispatch on policy or authentication failures
+  rather than retrying or switching accounts.
 
 ## Pools
 

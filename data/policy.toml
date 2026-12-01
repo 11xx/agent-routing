@@ -44,6 +44,8 @@ provider = "google-antigravity"
 plan = "the Google Gemini / Antigravity plan"
 serves = ["gemini-4-neon"]
 pays_for = "itself: Gemini 4 Neon runs on the Antigravity plan"
+usage_key = "antigravity"
+windows = ["five_hour", "seven_day"]
 why = "Gemini 4 Neon belongs to the Antigravity plan, separate from the Codex and Claude subscriptions."
 
 [[family_exception]]

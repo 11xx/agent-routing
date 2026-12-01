@@ -2,10 +2,11 @@
 
 import unittest
 
-from fixture import FIXTURE
+from fixture import FIXTURE, edit, scratch
 
+import stores
 from quota_routing import pool_window
-from routing_profiles import RouteRefusal, resolve
+from routing_profiles import RouteRefusal, resolve, structural_problems
 
 NOW = 2_000_000_000
 
@@ -57,6 +58,35 @@ class PoolWindowTest(unittest.TestCase):
         window while the week is spent."""
         self.assertEqual(pool_window(FIXTURE, "northwind-plan", usage(northwind=90, northwind_week=0), NOW)["state"],
                          "exhausted")
+
+    def test_antigravity_usage_key_validates_and_admits_against_windows(self):
+        """Claim: a pool declaring usage_key = 'antigravity' with five-hour and
+        seven-day windows passes structural validation, admits when both windows
+        have room, and blocks when either window is exhausted. Rejects treating
+        the antigravity account key as invalid or unmeasured."""
+        root = scratch(self)
+        edit(
+            root,
+            stores.POLICY,
+            'provider = "flat-pool"\nplan = "a flat third-party plan"',
+            'provider = "flat-pool"\nplan = "a flat third-party plan"\nusage_key = "antigravity"\nwindows = ["five_hour", "seven_day"]',
+        )
+        self.assertEqual(structural_problems(root), [])
+        available = {
+            **usage(),
+            "antigravity": {
+                "state": "fresh",
+                "updated_at": NOW,
+                "five_hour": window(80),
+                "seven_day": window(90),
+            },
+        }
+        self.assertEqual(pool_window(root, "flat-pool", available, NOW)["state"], "available")
+        exhausted = {
+            **available,
+            "antigravity": {**available["antigravity"], "five_hour": window(0)},
+        }
+        self.assertEqual(pool_window(root, "flat-pool", exhausted, NOW)["state"], "exhausted")
 
 
 class AdmissionTest(unittest.TestCase):

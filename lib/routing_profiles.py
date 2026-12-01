@@ -632,7 +632,7 @@ def _structural_problems(root: pathlib.Path, loaded: stores.Data) -> list[str]:
             problems.append(f"{where}: {key} is not a catalog backend")
     delegation = {"pool": loaded.pools}
     usage_keys = [pool.get("usage_key") for pool in delegation.get("pool", []) if "usage_key" in pool]
-    if (any(not isinstance(key, str) or key not in {"codex", "claude"} for key in usage_keys)
+    if (any(not isinstance(key, str) or key not in {"codex", "claude", "antigravity"} for key in usage_keys)
             or len(usage_keys) != len(set(key for key in usage_keys if isinstance(key, str)))):
         problems.append("pools: usage_key must name a distinct normalized account")
     for pool in delegation.get("pool", []):
