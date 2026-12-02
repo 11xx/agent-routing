@@ -1128,8 +1128,8 @@ floor = 1
 [[tier]]
 model = "gpt-6.2-sol"
 effort = "medium"
-rank = 1
-floor = 1
+rank = 2
+floor = 2
 
 [[tier]]
 model = "gpt-6.2-sol"
