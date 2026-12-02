@@ -1035,6 +1035,18 @@ when = "High-stakes or deep read-only review on Antigravity."
 why = "Xhigh is the stable deep-reasoning review tier for Gemini 4 Neon."
 since = "2026-11-25"
 
+[[seat]]
+profile = "review"
+variant = "sol-medium"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "medium"
+stability = "stable"
+when = "Read-only correctness and regression review of a behavior-affecting change, the first review gate."
+why = "Operator direction of 2026-12-02: GPT-6.2 Sol at medium is the efficient review route and clears tier-2 work; xhigh was the GPT-6.1 default carried over."
+since = "2026-12-02"
+
 [[profile]]
 id = "design"
 purpose = "read-only judgment on UX, copy, API ergonomics, or architectural simplicity"
