@@ -1380,10 +1380,10 @@ purpose = "findings"
 author_family = "any"
 backend = "codex"
 model = "gpt-6.2-sol"
-effort = "xhigh"
+effort = "medium"
 when = "Candidate defects for adjudication on the Codex window."
-why = "The Codex review gate also reads its own lab's work, for findings that do not clear."
-since = "2026-11-18"
+why = "Operator direction of 2026-12-02: GPT-6.2 Sol at medium is the efficient review route and clears tier-2 work; xhigh was the GPT-6.1 default carried over."
+since = "2026-12-02"
 
 [[review_seat]]
 purpose = "findings"
