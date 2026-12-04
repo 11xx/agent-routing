@@ -72,6 +72,7 @@ def parser(*, raising=False):
             p.add_argument("--effort", required=True)
             p.add_argument("--provider")
             p.add_argument("--stability", choices=stores.SEAT_STABILITIES)
+            p.add_argument("--cyber-access-program", choices=(stores.DAYBREAK_BLUE,))
             p.add_argument("--pool-rank", type=int,
                            help="the seat's tier's place in its pool's order; needed when that tier is unranked there")
             p.add_argument("--when", required=True)

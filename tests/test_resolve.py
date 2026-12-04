@@ -1,10 +1,11 @@
 """Resolving a profile and validating a directed selection, over the fixture data."""
 
+import tomllib
 import unittest
 
 from fixture import FIXTURE, edit, scratch
 
-from routing_profiles import RouteRefusal, data_problems, resolve, routes_view, seats_view, validate_selection
+from routing_profiles import RouteRefusal, data_problems, frontier_review, resolve, routes_view, seats_view, validate_selection
 import stores
 
 NOW = 2_000_000_000
@@ -25,6 +26,49 @@ class ResolveTest(unittest.TestCase):
         with self.assertRaises(RouteRefusal) as caught:
             call(*args, **options)
         return caught.exception.payload()
+
+    def test_cyber_review_requires_explicit_selection_and_consumer_support(self):
+        root = scratch(self)
+        model = "fixture-defensive-reader"
+        provider = "openai-codex"
+        catalog = tomllib.loads((root / stores.CATALOG).read_text().replace("tessel-plan", provider))
+        catalog["model"].append(dict(id=model, family="ts-3", status="superseded", successor="ts-3-prime"))
+        catalog["tier"].append(dict(model=model, effort="xhigh", rank=3, floor=2))
+        catalog["reach"].append(dict(model=model, backend="codex", provider=provider, backend_model=model,
+                                     cyber_access_programs=[stores.DAYBREAK_BLUE]))
+        (root / stores.CATALOG).write_text(stores.emit_catalog(catalog))
+        policy = tomllib.loads((root / stores.POLICY).read_text().replace("tessel-plan", provider))
+        next(pool for pool in policy["pool"] if pool["provider"] == provider)["serves"].append(model)
+        seat = dict(profile="review", variant="cyber", backends=["codex"], provider=provider,
+                    model=model, effort="xhigh", stability="stable", cyber_access_program=stores.DAYBREAK_BLUE,
+                    when="Read an authorized security change.", why="The fixture reader supports the access program.",
+                    since=policy["seat"][0]["since"])
+        policy["seat"].append(seat)
+        policy["seat_rank"].append(dict(model=model, effort="xhigh", pool=provider, rank=1))
+        (root / stores.POLICY).write_text(stores.emit_policy(policy))
+        self.assertEqual(data_problems(root), [])
+
+        refused = self.refusal(resolve, root, "review", "codex", variant_id="cyber")
+        self.assertEqual(refused["kind"], "required-cyber-access-program")
+        route = resolve(root, "review", "codex", variant_id="cyber", supports_cyber_access_program=True)
+        self.assertEqual((route["model"], route["profile"], route["cyber_access_program"]),
+                         (model, "review:cyber", stores.DAYBREAK_BLUE))
+        self.assertNotIn("cyber_access_program", resolve(root, "review", "codex"))
+        self.assertEqual(self.refusal(resolve, root, "review", "codex", model=model,
+                                     supports_cyber_access_program=True)["kind"], "model-unseated")
+        self.assertEqual(self.refusal(validate_selection, root, "review", "codex", model, "xhigh", provider,
+                                     "Verify this change.", allow_experimental=True)["kind"], "model-role")
+        self.assertNotIn("cyber_access_program", resolve(root, "review", "codex", author="ts-3-prime#xhigh",
+                                                        accept_ineligible=True))
+        self.assertNotIn(model, {entry["model"] for entry in frontier_review(root, "nw-atlas-2#xhigh")["frontier"]["seats"]})
+        self.assertNotIn("cyber", {entry["variant"] for entry in routes_view(root)["routes"]})
+        self.assertIn("cyber", {entry["variant"] for entry in routes_view(root, supports_cyber_access_program=True)["routes"]})
+
+        for change in ({"default": True}, {"cyber_access_program": "daybreak_red"}, {"backends": ["pi"]}):
+            with self.subTest(change=change):
+                policy["seat"][-1] = {**seat, **change}
+                (root / stores.POLICY).write_text(stores.emit_policy(policy))
+                self.assertEqual(self.refusal(resolve, root, "review", "codex")["kind"], "manifest-invalid")
 
     def test_each_backend_gets_its_own_seat(self):
         """Claim: a profile answers each backend with the seat bound to it,
