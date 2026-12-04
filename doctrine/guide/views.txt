@@ -92,3 +92,9 @@ backend, provider, model, effort, stability and default status. Trials retain
 their stability label. The head-default query is the `plan` route on Claude; a
 missing binding is reported with its refusal. The actual head is unobserved,
 independent of `ARC_MODEL`.
+
+A seat that requires a cyber access program names it separately from the
+model. The resolver requires a named variant and a consumer that signals
+support with `--supports-cyber-access-program`. This signal applies to the
+resolver's wire contract. The Codex service checks account approval. Ordinary
+route listings omit access-program seats unless the caller signals support.

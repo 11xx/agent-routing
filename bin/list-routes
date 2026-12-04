@@ -15,9 +15,12 @@ def main():
     parser.add_argument("--json", action="store_true", required=True, help="emit agent-routing-routes/1")
     parser.add_argument("--backend", help="include only this backend's routes")
     parser.add_argument("--profile", help="include only this profile's routes")
+    parser.add_argument("--supports-cyber-access-program", action="store_true",
+                        help="include routes requiring a cyber access program")
     args = parser.parse_args()
     try:
-        answer = routes_view(ROOT, backend=args.backend, profile_id=args.profile)
+        answer = routes_view(ROOT, backend=args.backend, profile_id=args.profile,
+                             supports_cyber_access_program=args.supports_cyber_access_program)
     except RouteRefusal as error:
         print(f"agent-routing: cannot list routes: {error}", file=sys.stderr)
         print(dumps(error.payload()), file=sys.stderr)

@@ -40,6 +40,7 @@ MODEL_STATUSES = ("experimental", "superseded", "retired", "deprecated", "inacti
 TIER_STABILITIES = ("explicit-only", "probationary", "experimental")
 SEAT_STABILITIES = ("stable", "probationary", "experimental")
 BACKEND_STATUSES = ("verified", "unprobed")
+DAYBREAK_BLUE = "daybreak_blue"
 NOTE_KINDS = ("strength", "weakness", "observation", "measurement")
 NOTE_CAUSES = ("brief", "executor", "integration", "unknown")
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
@@ -65,7 +66,8 @@ CATALOG_TABLES = {
     "credit": (("model", "str", True), ("input", "num", False), ("cached_input", "num", False),
                ("output", "num", False)),
     "reach": (("model", "str", True), ("backend", "str", True), ("provider", "str", True),
-              ("backend_model", "str", True), ("agent_alias", "str", False)),
+              ("backend_model", "str", True), ("agent_alias", "str", False),
+              ("cyber_access_programs", "strs", False)),
     "effort_support": (("model", "str", True), ("backend", "str", True), ("efforts", "strs", True)),
 }
 CATALOG_LAYOUT = (("family", "backend"), "model", ("tier", "price", "surcharge", "price_window", "credit", "reach",
@@ -89,7 +91,8 @@ POLICY_TABLES = {
     "profile": (("id", "str", True), ("purpose", "str", True), ("escalation_sources", "strs", False)),
     "seat": (("profile", "str", True), ("variant", "str", False), ("backends", "strs", True), ("provider", "str", True),
              ("model", "str", True), ("effort", "str", True), ("stability", "str", True), ("default", "bool", False),
-             ("role_exception", "str", False), ("when", "str", True), ("why", "str", True), ("since", "date", True)),
+             ("role_exception", "str", False), ("cyber_access_program", "str", False),
+             ("when", "str", True), ("why", "str", True), ("since", "date", True)),
     "fallback": (("profile", "str", True), ("from_provider", "str", True), ("backend", "str", True),
                  ("variant", "str", False)),
     "review_seat": (("purpose", "str", True), ("author_family", "str", True), ("backend", "str", True),
@@ -418,8 +421,9 @@ def project_profiles(catalog: dict, policy: dict) -> list[dict]:
                 route["id"] = variant
                 if "default" in seat:
                     route["default_for_backend"] = seat["default"]
-            if "role_exception" in seat:
-                route["role_exception"] = seat["role_exception"]
+            for key in ("role_exception", "cyber_access_program"):
+                if key in seat:
+                    route[key] = seat[key]
             name = reach_name(catalog, seat.get("model"), route["backends"][0], seat.get("provider"))
             if name is not None and name != seat.get("model"):
                 route["backend_model"] = name
@@ -624,6 +628,11 @@ def catalog_problems(catalog: dict) -> list[str]:
         elif row.get("provider") not in backend.get("providers", []):
             problems.append(f"{store} {label('reach', row)}: backend {row['backend']!r} has no provider "
                             f"{row.get('provider')!r}")
+        if "cyber_access_programs" in row and (
+            (row.get("backend"), row.get("provider")) != ("codex", "openai-codex")
+            or row["cyber_access_programs"] != [DAYBREAK_BLUE]
+        ):
+            problems.append(f"{store} {label('reach', row)}: only Daybreak Blue on OpenAI Codex may be declared")
     for row in catalog.get("effort_support", []):
         unique("effort_support", row, ("effort_support", row.get("model"), row.get("backend")))
         if row.get("backend") not in backends:

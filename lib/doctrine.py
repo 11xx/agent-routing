@@ -70,7 +70,8 @@ def render(root: pathlib.Path) -> str:
         seats = [seat for seat in policy.get("seat", []) if seat["profile"] == profile["id"]]
         lines += _table(("variant", "backends", "model · effort", "stability", "when", "why", "since"), [
             (seat.get("variant", "") + (" (default)" if seat.get("default") else ""), ", ".join(seat["backends"]),
-             f"{seat['model']} · {seat['effort']}", seat["stability"], seat["when"], seat["why"], seat["since"])
+             " · ".join(filter(None, (seat["model"], seat["effort"], seat.get("cyber_access_program")))),
+             seat["stability"], seat["when"], seat["why"], seat["since"])
             for seat in seats])
         scoped = [(number, guard) for number, guard in enumerate(guards)
                   if guard.get("profile", profile["id"]) == profile["id"]

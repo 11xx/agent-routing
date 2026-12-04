@@ -20,6 +20,8 @@ def main() -> int:
     parser.add_argument("profile")
     parser.add_argument("--backend", required=True)
     parser.add_argument("--variant")
+    parser.add_argument("--supports-cyber-access-program", action="store_true",
+                        help="the caller enforces a required cyber access program")
     parser.add_argument("--model", help="select the profile's seat by the model it runs, instead of by variant name")
     parser.add_argument("--effort", help="with --model, the seat's effort; needed when the model holds several seats there")
     parser.add_argument("--usage-file", type=pathlib.Path,
@@ -75,6 +77,7 @@ def main() -> int:
             author=args.author,
             purpose=args.purpose,
             accept_ineligible=args.accept_ineligible,
+            supports_cyber_access_program=args.supports_cyber_access_program,
             usage=usage,
         )
     except RouteRefusal as refusal:

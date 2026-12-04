@@ -433,6 +433,7 @@ output = 500.0
 id = "gpt-daybreak-blue"
 family = "gpt-5.6"
 aliases = ["gpt-daybreak-blue-latest"]
+status = "retired"
 
 [[tier]]
 model = "gpt-daybreak-blue"
@@ -1515,6 +1516,13 @@ model = "gpt-6-sol"
 input = 50.0
 cached_input = 5.0
 output = 250.0
+
+[[reach]]
+model = "gpt-6-sol"
+backend = "codex"
+provider = "openai-codex"
+backend_model = "gpt-6-sol"
+cyber_access_programs = ["daybreak_blue"]
 
 [[model]]
 id = "mimo-v2.6-flash"

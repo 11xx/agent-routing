@@ -44,6 +44,7 @@ VARIANT_KEYS = frozenset(
         "backends",
         "default_for_backend",
         "role_exception",
+        "cyber_access_program",
     }
 )
 UNROUTABLE_MODEL_STATUSES = {"deprecated", "inactive", "restricted", "retired", "superseded"}
@@ -459,8 +460,9 @@ def _lab(families: list[dict], lineage: str) -> str:
 
 
 def _review_routes(profile: dict) -> list[dict]:
-    """The review profile's routes in its order of preference: its own seat, then its variants."""
-    return [route for route in [profile, *profile.get("variant", [])] if route.get("backends")]
+    """The standard review routes in policy order."""
+    return [route for route in [profile, *profile.get("variant", [])]
+            if route.get("backends") and "cyber_access_program" not in route]
 
 
 def _review_seat_route(profile: dict, row: dict) -> dict | None:
@@ -723,6 +725,22 @@ def _structural_problems(root: pathlib.Path, loaded: stores.Data) -> list[str]:
             if stability not in STABILITIES:
                 problems.append(f"{label}: unknown stability {stability!r}")
             model_id = route.get("model")
+            program = route.get("cyber_access_program")
+            program_seat = (
+                program == stores.DAYBREAK_BLUE
+                and label == "review:cyber"
+                and route is not profile
+                and not route.get("default_for_backend")
+                and route.get("backends") == ["codex"]
+                and route.get("provider") == "openai-codex"
+                and "role_exception" not in route
+            )
+            if program is not None:
+                reach = stores.reach_row(loaded.catalog, model_id, "codex", "openai-codex") or {}
+                program_seat = program_seat and program in reach.get("cyber_access_programs", [])
+                if not program_seat:
+                    problems.append(f"{label}: a cyber access program requires the explicit Codex cyber review seat "
+                                    "and catalog support for its model")
             has_role_exception = "role_exception" in route
             role_exception = route.get("role_exception")
             valid_role_exception = (
@@ -740,7 +758,8 @@ def _structural_problems(root: pathlib.Path, loaded: stores.Data) -> list[str]:
                 problems.append(f"{label}: unknown model {model_id!r}")
             else:
                 status = model.get("status")
-                if status in UNROUTABLE_MODEL_STATUSES:
+                scoped_superseded = status == "superseded" and program_seat
+                if status in UNROUTABLE_MODEL_STATUSES and not scoped_superseded:
                     problems.append(f"{label}: model {model_id!r} is {status}")
                 effort = route.get("effort")
                 tier = next((entry for entry in model.get("effort", []) if entry.get("effort") == effort), None)
@@ -759,7 +778,9 @@ def _structural_problems(root: pathlib.Path, loaded: stores.Data) -> list[str]:
                 if tier_status == "experimental" and stability != "experimental":
                     problems.append(f"{label}: experimental tier {model_id} {effort} cannot be marked {stability}")
                 if not valid_role_exception:
-                    role_refusal = _model_role_refusal(profile_id, model_id, model)
+                    role_refusal = _model_role_refusal(
+                        profile_id, model_id, model, allow_superseded=scoped_superseded
+                    )
                     if role_refusal:
                         problems.append(f"{label}: {role_refusal.message}")
             provider = route.get("provider")
@@ -809,6 +830,8 @@ def _structural_problems(root: pathlib.Path, loaded: stores.Data) -> list[str]:
                             and rule.get("backend") in route.get("backends", [])), None))
             if target is None or target.get("stability") != "stable":
                 problems.append(f"{profile['id']}: fallback must name a stable route on its backend")
+            elif "cyber_access_program" in target:
+                problems.append(f"{profile['id']}: fallback cannot require a cyber access program")
     return problems
 
 
@@ -867,10 +890,12 @@ def _backend_model_identity(root: pathlib.Path, backend: str, provider: str, mod
     return stores.reach_name(data(root).catalog, model_id, backend, provider)
 
 
-def _model_role_refusal(profile_id: str, model_id: str, model: dict) -> RouteRefusal | None:
+def _model_role_refusal(
+    profile_id: str, model_id: str, model: dict, *, allow_superseded: bool = False
+) -> RouteRefusal | None:
     """An unroutable model, or a policy fence keeping the model off this profile."""
     status = model.get("status")
-    if status in UNROUTABLE_MODEL_STATUSES:
+    if status in UNROUTABLE_MODEL_STATUSES and not (allow_superseded and status == "superseded"):
         successor = model.get("successor")
         return RouteRefusal(
             "model-role",
@@ -985,6 +1010,7 @@ def _classify_selection(
     def seats(entry: dict) -> bool:
         return any(
             route.get("stability") == "stable"
+            and "cyber_access_program" not in route
             and (route.get("model"), route.get("effort"), route.get("provider")) == selected
             for route in [entry, *entry.get("variant", [])]
         )
@@ -993,6 +1019,7 @@ def _classify_selection(
     eligible = any(seats(entry) for entry in sources)
     named_variant = any(
         variant.get("stability") == "stable"
+        and "cyber_access_program" not in variant
         and backend in variant.get("backends", [])
         and (variant.get("model"), variant.get("effort"), variant.get("provider")) == selected
         for variant in profile.get("variant", [])
@@ -1628,7 +1655,7 @@ def frontier_review(root: pathlib.Path, author: str, reads: list[str] | tuple[st
 
     seated: dict[tuple[str, str], set[tuple[str, str]]] = {}
     for profile, route in _seating_routes(profiles, pools(root)):
-        if profile["id"] != "review":
+        if profile["id"] != "review" or "cyber_access_program" in route:
             continue
         seated.setdefault((route["model"], route["effort"]), set()).update(
             (backend, route["provider"]) for backend in route.get("backends", [])
@@ -1735,6 +1762,7 @@ def resolve(
     author: str | None = None,
     purpose: str | None = None,
     accept_ineligible: bool = False,
+    supports_cyber_access_program: bool = False,
     caller: str | None = None,
     caller_provider: str | None = None,
     usage: dict | None = None,
@@ -1809,7 +1837,8 @@ def resolve(
         if variant_id:
             raise RouteRefusal("invalid-selection", "--model selects the seat by its model and effort; drop --variant",
                                profile=profile_id, variant=variant_id, backend=backend)
-        here = [entry for entry in [profile, *profile.get("variant", [])] if backend in entry.get("backends", [])]
+        here = [entry for entry in [profile, *profile.get("variant", [])]
+                if backend in entry.get("backends", []) and "cyber_access_program" not in entry]
         held = [entry for entry in here if model in (entry["model"], entry.get("backend_model"))]
         chosen = [entry for entry in held if effort is None or entry["effort"] == effort]
         if len(chosen) != 1:
@@ -1892,7 +1921,7 @@ def resolve(
                 root, author, resolved_profile, backend,
                 allow_unknown_floor=accept_ineligible or purpose == "exhaustive")
             ordered = [selected] if variant_id else [selected, *(
-                route for route in [profile, *profile.get("variant", [])] if route is not selected
+                route for route in _review_routes(profile) if route is not selected
             )]
             def available(route: dict) -> bool:
                 return (backend in route.get("backends", []) and route["stability"] == "stable"
@@ -1913,7 +1942,7 @@ def resolve(
                 constraints = _review_constraints(root, choice)
                 if purpose == "exhaustive":
                     top = max(_review_constraints(root, route)["reviewer_tier"]
-                              for route in [profile, *profile.get("variant", [])] if available(route))
+                              for route in [*_review_routes(profile), selected] if available(route))
                     serves = constraints["reviewer_tier"] >= top
                 else:
                     answers = _seat_answers(author_facts, constraints, clearance, f"{choice['model']}#{choice['effort']}")
@@ -1975,6 +2004,13 @@ def resolve(
                 }
             if accepted:
                 review.update(recommendation="record-debt", debt_kind=INELIGIBLE_REVIEW_DEBT_KIND)
+    program = selected.get("cyber_access_program")
+    if program is not None and not supports_cyber_access_program:
+        raise RouteRefusal(
+            "required-cyber-access-program",
+            f"profile {resolved_profile!r} requires a consumer that preserves its cyber access program",
+            profile=resolved_profile, backend=backend, cyber_access_program=program,
+        )
     stability = selected["stability"]
     if stability != "stable" and not allow_experimental:
         raise RouteRefusal(
@@ -1993,7 +2029,7 @@ def resolve(
     provider = selected["provider"]
     model = selected.get("backend_model", selected["model"])
     refusal = pool_refusal(pools(root), resolved_profile, provider, selected["model"])
-    if refusal and not allow_cross_pool:
+    if refusal and (not allow_cross_pool or program is not None):
         raise refusal
     route = {
         "provider": provider,
@@ -2004,6 +2040,8 @@ def resolve(
         "backend": backend,
         "route_version": route_version(root),
     }
+    if program is not None:
+        route["cyber_access_program"] = program
     if refusal:
         # A deliberate crossing is recorded, not merely permitted: whoever
         # reads a spent allowance later is looking for exactly this.
@@ -2051,6 +2089,7 @@ def seats_view(root: pathlib.Path) -> dict[str, object]:
                 "default": _baseline_route(profile, backend) is route,
                 "route_version": version,
                 "evidence_ref": None,
+                **({"cyber_access_program": route["cyber_access_program"]} if "cyber_access_program" in route else {}),
             })
     try:
         head = resolve(root, "plan", "claude")
@@ -2069,7 +2108,7 @@ def seats_view(root: pathlib.Path) -> dict[str, object]:
 
 
 def routes_view(root: pathlib.Path, *, backend: str | None = None,
-                profile_id: str | None = None) -> dict[str, object]:
+                profile_id: str | None = None, supports_cyber_access_program: bool = False) -> dict[str, object]:
     """List the coordinates that resolve without opt-ins or quota observations."""
     view = seats_view(root)
     coordinates = {}
@@ -2085,15 +2124,17 @@ def routes_view(root: pathlib.Path, *, backend: str | None = None,
         if profile_id is not None and profile_id != profile:
             continue
         try:
-            route = resolve(root, profile, served_backend, variant_id=variant)
+            route = resolve(root, profile, served_backend, variant_id=variant,
+                            supports_cyber_access_program=supports_cyber_access_program)
         except RouteRefusal as error:
-            if error.kind not in {"stability", "unsupported-backend", "pool"}:
+            if error.kind not in {"stability", "unsupported-backend", "pool", "required-cyber-access-program"}:
                 raise
             continue
         routes.append({
             "profile": profile, "variant": variant, "backend": served_backend,
             **{key: route[key] for key in ("provider", "model", "effort", "stability")},
             "default": coordinates[profile, variant, served_backend],
+            **({"cyber_access_program": route["cyber_access_program"]} if "cyber_access_program" in route else {}),
         })
     prohibited = []
     for model in data(root).models:

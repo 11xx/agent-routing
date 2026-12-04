@@ -370,6 +370,8 @@ def edit_rows(catalog, policy, verb, opts, today):
             row.update(backends=backends, provider=provider, model=model, effort=effort,
                        stability=opts.get("stability") or row.get("stability", "stable"),
                        when=opts["when"], why=why, since=today)
+            if opts.get("cyber_access_program"):
+                row["cyber_access_program"] = opts["cyber_access_program"]
             if not found:
                 rows.append(row)
         elif verb == "remove-seat":
@@ -378,6 +380,8 @@ def edit_rows(catalog, policy, verb, opts, today):
             if not opts.get("variant"):
                 raise stores.StoreError("default-seat requires --variant")
             target = require_one(rows, f"{stores.POLICY} [[seat]]", **key)
+            if "cyber_access_program" in target:
+                raise stores.StoreError("a cyber access program requires an explicitly named seat")
             backends = set(target["backends"])
             requested = set(opts.get("backend") or target["backends"])
             if requested != backends:

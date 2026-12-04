@@ -1003,12 +1003,13 @@ profile = "review"
 variant = "cyber"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-daybreak-blue"
+model = "gpt-6-sol"
 effort = "xhigh"
 stability = "stable"
-when = "Security-sensitive read-only review the standing Sol seat refuses on a cybersecurity flag, named by variant only."
-why = "Daybreak Blue is GPT-5.6 Sol with safeguards tuned for authorized defensive work, and an xhigh run completed a review GPT-6.1 Sol had refused."
-since = "2026-11-05"
+cyber_access_program = "daybreak_blue"
+when = "Explicitly selected read-only review of authorized internal defensive security work."
+why = "GPT-6 Sol supports Daybreak Blue as a separate program for approved Codex accounts."
+since = "2026-12-03"
 
 [[seat]]
 profile = "review"
@@ -1220,7 +1221,7 @@ pool = "anthropic"
 rank = 1
 
 [[seat_rank]]
-model = "gpt-daybreak-blue"
+model = "gpt-6-sol"
 effort = "xhigh"
 pool = "openai-codex"
 rank = 2

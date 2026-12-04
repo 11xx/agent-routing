@@ -91,6 +91,8 @@ def card(result, width, data):
         name = row["profile"] + (f":{row['variant']}" if row.get("variant") else "")
         default = "default" if "variant" not in row or row.get("default") else ""
         description = (f"{row['stability']} · " if row["stability"] != "stable" else "") + row["when"]
+        if "cyber_access_program" in row:
+            description = row["cyber_access_program"] + " · " + description
         seats.append(([name, ", ".join(row["backends"]), row["effort"], default], description))
     widths = [max(len(columns[index]) for columns, _ in seats) for index in range(4)] if seats else []
     entries = []
