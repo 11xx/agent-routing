@@ -441,6 +441,8 @@ effort = "low"
 rank = 1
 floor = 1
 stability = "explicit-only"
+prohibited = true
+reason = "Retired legacy Daybreak model alias; use the explicit review:cyber seat with the daybreak_blue access program on GPT-6 Sol."
 
 [[tier]]
 model = "gpt-daybreak-blue"
@@ -448,6 +450,8 @@ effort = "medium"
 rank = 1
 floor = 1
 stability = "explicit-only"
+prohibited = true
+reason = "Retired legacy Daybreak model alias; use the explicit review:cyber seat with the daybreak_blue access program on GPT-6 Sol."
 
 [[tier]]
 model = "gpt-daybreak-blue"
@@ -455,12 +459,16 @@ effort = "high"
 rank = 2
 floor = 2
 stability = "explicit-only"
+prohibited = true
+reason = "Retired legacy Daybreak model alias; use the explicit review:cyber seat with the daybreak_blue access program on GPT-6 Sol."
 
 [[tier]]
 model = "gpt-daybreak-blue"
 effort = "xhigh"
 rank = 2
 floor = 2
+prohibited = true
+reason = "Retired legacy Daybreak model alias; use the explicit review:cyber seat with the daybreak_blue access program on GPT-6 Sol."
 
 [[tier]]
 model = "gpt-daybreak-blue"
@@ -477,12 +485,6 @@ rank = 2
 floor = 2
 prohibited = true
 reason = "The tier above a max that already stopped paying."
-
-[[reach]]
-model = "gpt-daybreak-blue"
-backend = "codex"
-provider = "openai-codex"
-backend_model = "gpt-daybreak-blue-latest"
 
 [[model]]
 id = "gpt-5.6-terra"
