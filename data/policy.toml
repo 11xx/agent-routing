@@ -374,6 +374,14 @@ why = "Contain speculative blocking findings and multi-round PR bloat observed o
 since = "2026-12-08"
 because = ["n0318"]
 
+[[guard]]
+model = "gpt-6.2-astra"
+profile = "review"
+rule = "Brief it to mark a finding blocking only with a reproduced trigger on the changed behavior, and pass its change requests through lead triage before any repair dispatch."
+why = "Contain speculative blocking findings and multi-round PR bloat observed on gpt-6.2 reviewers paired with agreeable implementers."
+since = "2026-12-08"
+because = ["n0318"]
+
 [[profile]]
 id = "extract"
 purpose = "one fixed-input, fixed-output classification, extraction, aggregation, or bounded summary"
