@@ -941,12 +941,12 @@ escalation_sources = ["plan"]
 profile = "review"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.2-sol"
-effort = "medium"
+model = "gpt-6.1-sol"
+effort = "xhigh"
 stability = "stable"
-when = "Read-only correctness and regression review of a behavior-affecting change, the first review gate."
-why = "Operator direction of 2026-12-02: GPT-6.2 Sol at medium is the efficient review route and clears tier-2 work; xhigh was the GPT-6.1 default carried over."
-since = "2026-12-02"
+when = "Default Codex review seat on the proven baseline tier."
+why = "Restore trusted gpt-6.1-sol xhigh (233 local verdicts, matches tiebreak election, rank 3 / floor 2) while gpt-6.2 review precision and loop behavior are guarded."
+since = "2026-12-08"
 
 [[seat]]
 profile = "review"
@@ -1345,6 +1345,12 @@ model = "gemini-4-neon"
 effort = "xhigh"
 pool = "google-antigravity"
 rank = 4
+
+[[seat_rank]]
+model = "gpt-6.1-sol"
+effort = "xhigh"
+pool = "openai-codex"
+rank = 2
 
 [[review_seat]]
 purpose = "clearance"
