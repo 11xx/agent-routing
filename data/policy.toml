@@ -1372,11 +1372,11 @@ rank = 2
 purpose = "clearance"
 author_family = "any"
 backend = "codex"
-model = "gpt-6.2-sol"
-effort = "medium"
+model = "gpt-6.1-sol"
+effort = "xhigh"
 when = "The independent read of a change on the Codex window."
-why = "Operator direction of 2026-12-02: GPT-6.2 Sol at medium is the efficient review route and clears tier-2 work; xhigh was the GPT-6.1 default carried over."
-since = "2026-12-02"
+why = "Restore trusted gpt-6.1-sol xhigh on Codex review seats (233 local arc verdicts, matches tiebreak election, rank 3 / floor 2) while gpt-6.2 review precision and loop behavior are guarded."
+since = "2026-12-08"
 
 [[review_seat]]
 purpose = "clearance"
