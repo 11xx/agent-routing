@@ -1076,6 +1076,18 @@ when = "Explicitly selected Codex review on the proven GPT-6.1 Sol xhigh baselin
 why = "Keep gpt-6.1-sol xhigh accessible as a named variant while restoring gpt-6.2-sol medium as the default Codex review seat."
 since = "2026-12-10"
 
+[[seat]]
+profile = "review"
+variant = "sol-xhigh"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+stability = "stable"
+when = "Standing operator authorization: orchestrator-discretion escalation from gpt-6.2-sol medium when deeper review reasoning is warranted."
+why = "Operator direction of 2026-12-10: allow orchestrators to escalate Codex review from gpt-6.2-sol medium to xhigh at their discretion."
+since = "2026-12-10"
+
 [[profile]]
 id = "design"
 purpose = "read-only judgment on UX, copy, API ergonomics, or architectural simplicity"
