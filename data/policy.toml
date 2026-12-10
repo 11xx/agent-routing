@@ -957,12 +957,12 @@ escalation_sources = ["plan"]
 profile = "review"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.1-sol"
-effort = "xhigh"
+model = "gpt-6.2-sol"
+effort = "medium"
 stability = "stable"
-when = "Default Codex review seat on the proven baseline tier."
-why = "Restore trusted gpt-6.1-sol xhigh (233 local verdicts, matches tiebreak election, rank 3 / floor 2) while gpt-6.2 review precision and loop behavior are guarded."
-since = "2026-12-08"
+when = "Read-only correctness and regression review of a behavior-affecting change, the first review gate; escalate to sol-xhigh at orchestrator discretion."
+why = "Operator direction of 2026-12-10: restore gpt-6.2-sol medium as the default Codex review seat, with orchestrator-discretion escalation to xhigh and sol-6.1 kept accessible."
+since = "2026-12-10"
 
 [[seat]]
 profile = "review"
