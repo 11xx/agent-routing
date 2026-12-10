@@ -1054,18 +1054,6 @@ since = "2026-11-25"
 
 [[seat]]
 profile = "review"
-variant = "sol-medium"
-backends = ["codex"]
-provider = "openai-codex"
-model = "gpt-6.2-sol"
-effort = "medium"
-stability = "stable"
-when = "Explicit opt-in to gpt-6.2-sol medium review with lead pre-triage."
-why = "Preserve gpt-6.2-sol medium explicitly as a named variant before restoring gpt-6.1-sol xhigh as the default Codex review seat."
-since = "2026-12-08"
-
-[[seat]]
-profile = "review"
 variant = "sol-6.1"
 backends = ["codex"]
 provider = "openai-codex"
