@@ -1064,6 +1064,18 @@ when = "Explicit opt-in to gpt-6.2-sol medium review with lead pre-triage."
 why = "Preserve gpt-6.2-sol medium explicitly as a named variant before restoring gpt-6.1-sol xhigh as the default Codex review seat."
 since = "2026-12-08"
 
+[[seat]]
+profile = "review"
+variant = "sol-6.1"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.1-sol"
+effort = "xhigh"
+stability = "stable"
+when = "Explicitly selected Codex review on the proven GPT-6.1 Sol xhigh baseline."
+why = "Keep gpt-6.1-sol xhigh accessible as a named variant while restoring gpt-6.2-sol medium as the default Codex review seat."
+since = "2026-12-10"
+
 [[profile]]
 id = "design"
 purpose = "read-only judgment on UX, copy, API ergonomics, or architectural simplicity"
