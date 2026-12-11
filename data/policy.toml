@@ -23,7 +23,7 @@ why = "A dollar-metered small plan whose value is cheap-tier capacity off both s
 [[pool]]
 provider = "openai-codex"
 plan = "the Codex subscription"
-serves = ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna", "gpt-daybreak-blue"]
+serves = ["gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna", "gpt-daybreak-blue"]
 pays_for = "itself: Sol runs here and nowhere else"
 usage_key = "codex"
 windows = ["seven_day"]
@@ -338,19 +338,19 @@ since = "2026-11-18"
 because = ["n0304"]
 
 [[guard]]
-model = "gpt-6.2-astra"
-rule = "Every brief states the exact end state, tells it to continue until that state holds, and requires its report to list every blocker, skipped step and assumption."
-why = "The vendor's card has it leaving a known blocker unreported in 22.28% of trials, twice its predecessor's rate, and first-day testers report it stopping early and wandering on loosely specified work."
-since = "2026-11-18"
-because = ["n0281", "n0285", "n0287"]
+model = "gpt-6.3-astra"
+rule = "State the required end state and acceptance checks in the brief and require a report of blockers, skipped checks and assumptions."
+why = "Explicit reporting instructions help surface obstacles that could otherwise go unreported."
+since = "2026-12-11"
+because = ["n0325"]
 
 [[guard]]
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "max"
 rule = "Run max only as a bounded comparison against xhigh, never as an escalation."
-why = "On the launch index it buys 0.5 points over xhigh for 59% more per task and 76% more time."
-since = "2026-11-18"
-because = ["n0289"]
+why = "Max costs over twice as much per index task as xhigh for a gain of less than two points."
+since = "2026-12-11"
+because = ["n0323"]
 
 [[guard]]
 model = "gemini-4-neon"
@@ -375,12 +375,12 @@ since = "2026-12-08"
 because = ["n0318"]
 
 [[guard]]
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 profile = "review"
 rule = "Brief it to mark a finding blocking only with a reproduced trigger on the changed behavior, and pass its change requests through lead triage before any repair dispatch."
-why = "Contain speculative blocking findings and multi-round PR bloat observed on gpt-6.2 reviewers paired with agreeable implementers."
-since = "2026-12-08"
-because = ["n0318"]
+why = "Speculative findings can drive repeated revisions even when the reviewer also catches real defects."
+since = "2026-12-11"
+because = ["n0324"]
 
 [[profile]]
 id = "extract"
@@ -524,12 +524,12 @@ escalation_sources = ["execute"]
 profile = "implement"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 effort = "medium"
 stability = "stable"
 when = "Bounded production work whose targets and acceptance probes the brief names, on the Codex window."
-why = "Operator direction of 2026-11-18: GPT-6.2 Sol implements on Codex at medium, which the launch index reads level with GPT-6.1 Sol xhigh at about half the cost per task."
-since = "2026-11-18"
+why = "Medium beats GPT-6.2 Sol medium on both Terminal-Bench 4.1 and FrontierCode-AA 2.0 and costs about half as much per index task as Astra high."
+since = "2026-12-11"
 
 [[seat]]
 profile = "implement"
@@ -655,6 +655,30 @@ since = "2026-11-15"
 
 [[seat]]
 profile = "implement"
+variant = "astra-high"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.3-astra"
+effort = "high"
+stability = "stable"
+when = "A bounded change with interacting constraints that need deeper reasoning."
+why = "High raises the Terminal-Bench 4.1 score by 3.5 points over medium in Artificial Analysis testing."
+since = "2026-12-11"
+
+[[seat]]
+profile = "implement"
+variant = "sol-medium"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "medium"
+stability = "stable"
+when = "A bounded implementation explicitly assigned to Sol on Codex."
+why = "Sol medium provides a lower-cost option for well-specified work."
+since = "2026-12-11"
+
+[[seat]]
+profile = "implement"
 variant = "sol-high"
 backends = ["codex"]
 provider = "openai-codex"
@@ -664,6 +688,18 @@ stability = "stable"
 when = "A bounded Codex slice medium may miss, named by variant."
 why = "High buys 2.2 index points over medium for 39% more per task, the step up before the xhigh execute seat."
 since = "2026-11-18"
+
+[[seat]]
+profile = "implement"
+variant = "sol-xhigh"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "xhigh"
+stability = "stable"
+when = "A bounded change explicitly assigned to Sol at its deepest stable effort."
+why = "A named seat keeps Sol xhigh available for directed implementation at its established stability."
+since = "2026-12-11"
 
 [[seat]]
 profile = "implement"
@@ -778,12 +814,12 @@ profile = "plan"
 variant = "astra-xhigh"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "xhigh"
 stability = "stable"
-when = "High-stakes planning, or resolving an argued discussion, named by variant."
-why = "GPT-6.2 Astra xhigh is the try-harder Codex planning tier, 61.6 on the launch index for 2.52 dollars per task."
-since = "2026-11-18"
+when = "High-stakes planning or adjudication of competing proposals."
+why = "Xhigh offers additional reasoning for decisions that constrain multiple implementation steps."
+since = "2026-12-11"
 
 [[seat]]
 profile = "plan"
@@ -893,24 +929,24 @@ profile = "execute"
 variant = "astra-high"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "high"
 stability = "stable"
-when = "A multi-slice Codex arc a lead names GPT-6.2 Astra for, under a brief that states the end state and a lead who reads its report against the work."
-why = "Operator direction of 2026-11-18 seats it for long arcs on its lead of the launch index's cost-per-task frontier; testers report early stops on loose goals, so its guards bind every brief."
-since = "2026-11-18"
+when = "Multi-stage implementation on Codex with explicit end conditions."
+why = "High provides more reasoning than medium for work that spans several changes."
+since = "2026-12-11"
 
 [[seat]]
 profile = "execute"
 variant = "astra-xhigh"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "xhigh"
 stability = "stable"
-when = "A multi-slice Codex arc a lead names GPT-6.2 Astra for, under a brief that states the end state and a lead who reads its report against the work."
-why = "Operator direction of 2026-11-18 seats it for long arcs on its lead of the launch index's cost-per-task frontier; testers report early stops on loose goals, so its guards bind every brief."
-since = "2026-11-18"
+when = "Multi-stage implementation with difficult dependencies or costly failure modes."
+why = "Xhigh is the deepest stable Astra tier for long tasks with explicit acceptance checks."
+since = "2026-12-11"
 
 [[seat]]
 profile = "execute"
@@ -957,12 +993,12 @@ escalation_sources = ["plan"]
 profile = "review"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.2-sol"
-effort = "medium"
+model = "gpt-6.3-astra"
+effort = "high"
 stability = "stable"
-when = "Read-only correctness and regression review of a behavior-affecting change, the first review gate; escalate to sol-xhigh at orchestrator discretion."
-why = "Operator direction of 2026-12-10: restore gpt-6.2-sol medium as the default Codex review seat, with orchestrator-discretion escalation to xhigh and sol-6.1 kept accessible."
-since = "2026-12-10"
+when = "Read-only correctness and regression review of a bounded change on Codex."
+why = "High reaches the top review band at about 71% of the average API cost per index task at xhigh."
+since = "2026-12-11"
 
 [[seat]]
 profile = "review"
@@ -995,24 +1031,24 @@ profile = "review"
 variant = "astra"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "medium"
 stability = "stable"
-when = "A second Codex-side judgment beside the Sol review gate, named by variant."
-why = "GPT-6.2 Astra medium reads 57.0 on the launch index for 1.62 dollars per task, the cheaper second judgment under its xhigh seat."
-since = "2026-11-18"
+when = "A focused read of a bounded change at medium effort."
+why = "Medium provides a less expensive Astra option when the review scope is narrow."
+since = "2026-12-11"
 
 [[seat]]
 profile = "review"
 variant = "high-stakes"
 backends = ["codex"]
 provider = "openai-codex"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "xhigh"
 stability = "stable"
-when = "Review where a wrong approval is expensive: irreversible migrations, security boundaries, outside blast radius."
-why = "GPT-6.2 Astra xhigh is the try-harder Codex tier for high-stakes judgment, and a tester's eight-PR evaluation gave it 36 findings with none wrong."
-since = "2026-11-18"
+when = "A deep review where a wrong approval is expensive."
+why = "Xhigh provides the deepest stable Astra read for high-stakes decisions."
+since = "2026-12-11"
 
 [[seat]]
 profile = "review"
@@ -1054,6 +1090,18 @@ since = "2026-11-25"
 
 [[seat]]
 profile = "review"
+variant = "sol-medium"
+backends = ["codex"]
+provider = "openai-codex"
+model = "gpt-6.2-sol"
+effort = "medium"
+stability = "stable"
+when = "A focused Codex review explicitly assigned to Sol."
+why = "Sol medium provides a lower-cost reader for bounded changes."
+since = "2026-12-11"
+
+[[seat]]
+profile = "review"
 variant = "sol-6.1"
 backends = ["codex"]
 provider = "openai-codex"
@@ -1061,7 +1109,7 @@ model = "gpt-6.1-sol"
 effort = "xhigh"
 stability = "stable"
 when = "Explicitly selected Codex review on the proven GPT-6.1 Sol xhigh baseline."
-why = "Keep gpt-6.1-sol xhigh accessible as a named variant while restoring gpt-6.2-sol medium as the default Codex review seat."
+why = "GPT-6.1 Sol xhigh provides a reference for comparisons across review models."
 since = "2026-12-10"
 
 [[seat]]
@@ -1072,9 +1120,9 @@ provider = "openai-codex"
 model = "gpt-6.2-sol"
 effort = "xhigh"
 stability = "stable"
-when = "Standing operator authorization: orchestrator-discretion escalation from gpt-6.2-sol medium when deeper review reasoning is warranted."
-why = "Operator direction of 2026-12-10: allow orchestrators to escalate Codex review from gpt-6.2-sol medium to xhigh at their discretion."
-since = "2026-12-10"
+when = "A deeper Sol review selected by the lead."
+why = "Xhigh allows the lead to increase effort while keeping the same Sol model."
+since = "2026-12-11"
 
 [[profile]]
 id = "design"
@@ -1309,19 +1357,19 @@ pool = "openai-codex"
 rank = 2
 
 [[seat_rank]]
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "medium"
 pool = "openai-codex"
 rank = 4
 
 [[seat_rank]]
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "high"
 pool = "openai-codex"
 rank = 5
 
 [[seat_rank]]
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "xhigh"
 pool = "openai-codex"
 rank = 6
@@ -1384,11 +1432,11 @@ rank = 2
 purpose = "clearance"
 author_family = "any"
 backend = "codex"
-model = "gpt-6.2-sol"
-effort = "medium"
-when = "The independent read of a change on the Codex window; escalate to sol-xhigh at orchestrator discretion."
-why = "Operator direction of 2026-12-10: restore gpt-6.2-sol medium as the default Codex clearance review seat, with sol-xhigh escalation and sol-6.1 kept accessible."
-since = "2026-12-10"
+model = "gpt-6.3-astra"
+effort = "high"
+when = "Independent Codex review of eligible work from another lab."
+why = "Astra high meets the clearance threshold and the highest author floor."
+since = "2026-12-11"
 
 [[review_seat]]
 purpose = "clearance"
@@ -1414,11 +1462,11 @@ since = "2026-11-25"
 purpose = "findings"
 author_family = "any"
 backend = "codex"
-model = "gpt-6.2-sol"
-effort = "medium"
-when = "Candidate defects for adjudication on the Codex window; escalate to sol-xhigh at orchestrator discretion."
-why = "Operator direction of 2026-12-10: restore gpt-6.2-sol medium as the default Codex findings review seat, with sol-xhigh escalation and sol-6.1 kept accessible."
-since = "2026-12-10"
+model = "gpt-6.3-astra"
+effort = "high"
+when = "Candidate defects for lead adjudication on Codex."
+why = "High matches the standard Codex review effort and keeps candidate findings subject to lead triage."
+since = "2026-12-11"
 
 [[review_seat]]
 purpose = "findings"
@@ -1454,11 +1502,11 @@ since = "2026-11-25"
 purpose = "exhaustive"
 author_family = "any"
 backend = "codex"
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 effort = "xhigh"
-when = "A whole-surface read chosen for capability on the Codex window."
-why = "Chosen for capability, not independence: GPT-6.2 Astra xhigh is the highest-ranked stable review route on Codex."
-since = "2026-11-18"
+when = "A whole-surface read chosen for capability on Codex."
+why = "Xhigh is the deepest stable effort in the top Codex review band."
+since = "2026-12-11"
 
 [[review_seat]]
 purpose = "exhaustive"

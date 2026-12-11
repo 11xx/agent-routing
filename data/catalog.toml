@@ -1056,8 +1056,73 @@ cached_input = 0.26
 output = 4.4
 
 [[model]]
+id = "gpt-6.3-astra"
+family = "openai"
+
+[[tier]]
+model = "gpt-6.3-astra"
+effort = "low"
+rank = 2
+floor = 2
+
+[[tier]]
+model = "gpt-6.3-astra"
+effort = "medium"
+rank = 2
+floor = 2
+
+[[tier]]
+model = "gpt-6.3-astra"
+effort = "high"
+rank = 3
+floor = 2
+
+[[tier]]
+model = "gpt-6.3-astra"
+effort = "xhigh"
+rank = 3
+floor = 2
+
+[[tier]]
+model = "gpt-6.3-astra"
+effort = "max"
+rank = 3
+floor = 2
+stability = "explicit-only"
+
+[[price]]
+model = "gpt-6.3-astra"
+read = "2026-12-11"
+input = 8.0
+cached_input = 0.4
+cache_write = 10.0
+output = 40.0
+
+[[surcharge]]
+model = "gpt-6.3-astra"
+threshold_input_tokens = 272000
+threshold_inclusive = false
+input_multiplier = 2.0
+cache_multiplier = 2.0
+output_multiplier = 1.5
+
+[[credit]]
+model = "gpt-6.3-astra"
+input = 200.0
+cached_input = 10.0
+output = 1000.0
+
+[[reach]]
+model = "gpt-6.3-astra"
+backend = "codex"
+provider = "openai-codex"
+backend_model = "gpt-6.3-astra"
+
+[[model]]
 id = "gpt-6.2-astra"
 family = "openai"
+status = "superseded"
+successor = "gpt-6.3-astra"
 
 [[tier]]
 model = "gpt-6.2-astra"
