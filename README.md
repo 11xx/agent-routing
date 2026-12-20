@@ -1,5 +1,10 @@
 # agent-routing
 
+> **Retired:** This repository is archived and no longer maintained. Model and
+> effort selection across harnesses and delegated tasks is now handled directly
+> through T3 Code, and review clearance in `arc` is governed by
+> `.arc/review-ladder.toml`.
+
 Which model runs a task, at which effort, and which subscription pays for it.
 
 If you run more than one coding agent, the choice of model for each kind of
